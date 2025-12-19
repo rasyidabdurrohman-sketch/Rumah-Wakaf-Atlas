@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Relawan Rumah Wakaf Atlas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e8; /* Hijau rumput muda */
+            color: #2e7d32; /* Hijau gelap */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #388e3c; /* Hijau lebih gelap */
+            text-align: center;
+        }
+        form {
+            background-color: #c8e6c9; /* Hijau pastel */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #4caf50;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4caf50;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #388e3c;
+        }
+        #attendance-list {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #c8e6c9;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #4caf50;
+        }
+        th {
+            background-color: #4caf50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Logo rumah menaungi komunitas -->
+        <rect x="20" y="50" width="60" height="40" fill="#4caf50" /> <!-- Rumah -->
+        <polygon points="20,50 50,20 80,50" fill="#4caf50" /> <!-- Atap -->
+        <rect x="35" y="60" width="10" height="10" fill="#2e7d32" /> <!-- Pintu -->
+        <circle cx="45" cy="35" r="3" fill="#2e7d32" /> <!-- Jendela -->
+        <circle cx="55" cy="35" r="3" fill="#2e7d32" />
+        <!-- Komunitas (orang-orang) -->
+        <circle cx="30" cy="75" r="4" fill="#2e7d32" />
+        <circle cx="50" cy="75" r="4" fill="#2e7d32" />
+        <circle cx="70" cy="75" r="4" fill="#2e7d32" />
+        <line x1="30" y1="79" x2="30" y2="85" stroke="#2e7d32" stroke-width="2" />
+        <line x1="50" y1="79" x2="50" y2="85" stroke="#2e7d32" stroke-width="2" />
+        <line x1="70" y1="79" x2="70" y2="85" stroke="#2e7d32" stroke-width="2" />
+    </svg>
+    <h1>Absensi Relawan Rumah Wakaf Atlas</h1>
+    <form id="attendance-form">
+        <label for="name">Nama:</label>
+        <input type="text" id="name" required>
+        
+        <label for="date">Hari & Tanggal:</label>
+        <input type="text" id="date" placeholder="Contoh: Senin, 01-01-2023" required>
+        
+        <label for="arrival">Jam Kedatangan:</label>
+        <input type="time" id="arrival" required>
+        
+        <label for="departure">Jam Kepulangan:</label>
+        <input type="time" id="departure" required>
+        
+        <button type="submit">Simpan Absensi</button>
+    </form>
+    <div id="attendance-list">
+        <h2>Daftar Absensi</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Hari & Tanggal</th>
+                    <th>Jam Kedatangan</th>
+                    <th>Jam Kepulangan</th>
+                </tr>
+            </thead>
+            <tbody id="attendance-table-body">
+                <!-- Data akan ditambahkan di sini -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const form = document.getElementById('attendance-form');
+        const tableBody = document.getElementById('attendance-table-body');
+
+        // Load data dari localStorage
+        let attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || [];
+        renderTable();
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const arrival = document.getElementById('arrival').value;
+            const departure = document.getElementById('departure').value;
+
+            const newEntry = { name, date, arrival, departure };
+            attendanceData.push(newEntry);
+            localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+            renderTable();
+            form.reset();
+        });
+
+        function renderTable() {
+            tableBody.innerHTML = '';
+            attendanceData.forEach(entry => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${entry.name}</td>
+                    <td>${entry.date}</td>
+                    <td>${entry.arrival}</td>
+                    <td>${entry.departure}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>
